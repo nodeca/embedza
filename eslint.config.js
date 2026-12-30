@@ -39,16 +39,6 @@ module.exports = [
       reportUnusedDisableDirectives: 'off'
     },
     rules: {
-      '@stylistic/array-bracket-spacing': 'off',
-      '@stylistic/key-spacing': 'off',
-      '@stylistic/no-multi-spaces': 'off',
-      '@stylistic/no-multiple-empty-lines': 'off',
-      '@stylistic/object-curly-newline': 'off',
-      '@stylistic/padded-blocks': 'off',
-      '@stylistic/quotes': 'off',
-      '@stylistic/semi': 'off',
-      '@stylistic/space-before-function-paren': 'off',
-      '@stylistic/spaced-comment': 'off',
       camelcase: 'off',
       'n/no-deprecated-api': 'off',
       'no-useless-escape': 'off',
