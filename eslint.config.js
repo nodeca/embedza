@@ -3,7 +3,7 @@
 const neostandard = require('neostandard')
 
 module.exports = [
-  { ignores: ['coverage/**', '.nyc_output/**', 'demo/embedza.js', 'demo/player.js'] },
+  { ignores: ['coverage/**', 'demo/embedza.js', 'demo/player.js'] },
   ...neostandard({ env: ['node'] }),
   {
     files: ['index.js', 'lib/**/*.js', 'support/install.js'],
@@ -22,11 +22,7 @@ module.exports = [
       }
     }
   },
-  // Remove after migrating the existing code to neostandard.
   {
-    linterOptions: {
-      reportUnusedDisableDirectives: 'off'
-    },
     rules: {
       camelcase: 'off',
       'n/no-deprecated-api': 'off',

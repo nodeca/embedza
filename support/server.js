@@ -1,7 +1,6 @@
 // Test and debug server
 //
 'use strict'
-/* eslint-disable no-console */
 
 const express = require('express')
 const path = require('path')
@@ -68,7 +67,6 @@ express()
       .catch(next)
   })
 
-  /* eslint-disable no-unused-vars */
   .use(function (err, req, res, next) {
     res.render('index', {
       url: req.query.url,
@@ -76,7 +74,6 @@ express()
       err: err.toString()
     })
   })
-  /* eslint-enable no-unused-vars */
 
   .listen(process.env.PORT || 3000, function () {
     const host = this.address().address

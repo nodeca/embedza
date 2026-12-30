@@ -1,7 +1,6 @@
 // Download whitelist from http://iframely.com/qa/whitelist.json
 //
 'use strict'
-/* eslint-disable no-console */
 
 const https = require('https')
 const fs = require('fs')

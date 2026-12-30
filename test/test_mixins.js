@@ -354,7 +354,6 @@ describe('mixins', function () {
           tags: ['oembed', 'rich'],
           media: {},
           type: 'text/html',
-          /* eslint-disable no-undefined */
           html: undefined
         }
       ]
