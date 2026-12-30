@@ -22,17 +22,6 @@ module.exports = [
       }
     }
   },
-  {
-    files: ['test/**/*.js'],
-    languageOptions: {
-      globals: {
-        after: 'readonly',
-        before: 'readonly',
-        describe: 'readonly',
-        it: 'readonly'
-      }
-    }
-  },
   // Remove after migrating the existing code to neostandard.
   {
     linterOptions: {

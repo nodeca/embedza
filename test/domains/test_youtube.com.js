@@ -1,11 +1,12 @@
 'use strict'
 
+const { describe, it } = require('node:test')
 const assert = require('assert')
 const Embedza = require('../..')
 const nock = require('nock')
 
 describe('youtube.com', function () {
-  it('real request', async function () {
+  it('real request', { timeout: 60000 }, async function () {
     const embedza = new Embedza()
 
     const res = await embedza.info('https://www.youtube.com/watch?v=jNQXAC9IVRw')

@@ -1,5 +1,7 @@
 'use strict'
 
+const { after, before, describe, it } = require('node:test')
+const { once } = require('node:events')
 const { spawn } = require('child_process')
 
 describe('Embedza demo', function () {
@@ -8,9 +10,9 @@ describe('Embedza demo', function () {
   const PORT = 5002
   const request = require('supertest')('http://127.0.0.1:' + PORT)
 
-  before(function (done) {
+  before(async function () {
     app = spawn(
-      'node',
+      process.execPath,
       ['../support/server.js'],
       {
         cwd: __dirname,
@@ -18,18 +20,18 @@ describe('Embedza demo', function () {
       }
     )
 
-    // Wait console ouput of executed child (ready then)
-    app.stdout.once('data', () => done())
-  })
+    // The server logs its address once it starts listening.
+    await once(app.stdout, 'data')
+  }, { timeout: 60000 })
 
-  it('ping root', function () {
+  it('ping root', { timeout: 60000 }, function () {
     return request
       .get('/')
       .expect(200)
       .expect(/<!DOCTYPE html>/)
   })
 
-  it('resolve url', function () {
+  it('resolve url', { timeout: 60000 }, function () {
     return request
       .get('/?url=https://www.youtube.com/watch?v=AqHZJe6306k')
       .expect(200)

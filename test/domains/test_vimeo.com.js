@@ -1,18 +1,13 @@
 'use strict'
 
+const { describe, it } = require('node:test')
 const assert = require('assert')
 const Embedza = require('../..')
 const nock = require('nock')
 
 describe('vimeo.com', function () {
-  it('real request', async function () {
-    // skip this test while run on TRAVIS-CI,
-    // because vimeo returns 403 error
-    if (process.env.TRAVIS) {
-      this.skip()
-      return
-    }
-
+  // Vimeo returns 403 on Travis CI.
+  it('real request', { skip: !!process.env.TRAVIS, timeout: 60000 }, async function () {
     const embedza = new Embedza()
 
     const res = await embedza.info('https://vimeo.com/channels/staffpicks/135373919')

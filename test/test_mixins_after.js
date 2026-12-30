@@ -1,5 +1,6 @@
 'use strict'
 
+const { describe, it } = require('node:test')
 const assert = require('assert')
 const nock = require('nock')
 const mixinsAfter = require('../lib/mixins_after')

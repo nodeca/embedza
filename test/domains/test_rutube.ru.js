@@ -1,5 +1,6 @@
 'use strict'
 
+const { describe, it } = require('node:test')
 const Embedza = require('../..')
 const assert = require('assert')
 
