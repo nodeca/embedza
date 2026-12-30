@@ -11,12 +11,12 @@ function got (url, args) {
 
 describe('fetchers', function () {
   it('meta bad response', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/test/foo.bar')
       .reply(500, '')
 
-    let fetcher = fetchers.find(m => m.id === 'meta')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'meta')
+    const env = {
       src: 'http://example.com/test/foo.bar',
       self: {
         request: got
@@ -33,12 +33,12 @@ describe('fetchers', function () {
   })
 
   it('meta empty body', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/test/foo.bar')
       .reply(200, '')
 
-    let fetcher = fetchers.find(m => m.id === 'meta')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'meta')
+    const env = {
       src: 'http://example.com/test/foo.bar',
       self: {
         request: got
@@ -52,8 +52,8 @@ describe('fetchers', function () {
   })
 
   it('meta connection error', async function () {
-    let fetcher = fetchers.find(m => m.id === 'meta')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'meta')
+    const env = {
       src: 'http://badurlbadurlbadurlbadurl',
       self: {
         request: got
@@ -67,7 +67,7 @@ describe('fetchers', function () {
   })
 
   it('meta', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/test/foo.bar')
       .reply(200, `
         <html>
@@ -85,8 +85,8 @@ describe('fetchers', function () {
         </html>
       `)
 
-    let fetcher = fetchers.find(m => m.id === 'meta')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'meta')
+    const env = {
       src: 'http://example.com/test/foo.bar',
       self: {
         request: got
@@ -118,12 +118,12 @@ describe('fetchers', function () {
   })
 
   it('oembed bad response', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/test/foo.bar')
       .reply(504, '')
 
-    let fetcher = fetchers.find(m => m.id === 'oembed')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'oembed')
+    const env = {
       self: {
         request: got
       },
@@ -138,8 +138,8 @@ describe('fetchers', function () {
   })
 
   it('oembed no links', async function () {
-    let fetcher = fetchers.find(m => m.id === 'oembed')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'oembed')
+    const env = {
       self: {
         request: got
       },
@@ -151,8 +151,8 @@ describe('fetchers', function () {
   })
 
   it('oembed connection error', async function () {
-    let fetcher = fetchers.find(m => m.id === 'oembed')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'oembed')
+    const env = {
       self: {
         request: got
       },
@@ -166,12 +166,12 @@ describe('fetchers', function () {
   })
 
   it('oembed JSON', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/test/foo.bar')
       .reply(200, { foo: 'bar' }, { 'content-type': 'application/json' })
 
-    let fetcher = fetchers.find(m => m.id === 'oembed')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'oembed')
+    const env = {
       self: {
         request: got
       },
@@ -184,12 +184,12 @@ describe('fetchers', function () {
   })
 
   it('oembed bad JSON', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/test/foo.bar')
       .reply(200, 'aaa', { 'content-type': 'application/json' })
 
-    let fetcher = fetchers.find(m => m.id === 'oembed')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'oembed')
+    const env = {
       self: {
         request: got
       },
@@ -204,12 +204,12 @@ describe('fetchers', function () {
   })
 
   it('oembed bad content type', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/test/foo.bar')
       .reply(200, 'aaa', { 'content-type': 'plain/text' })
 
-    let fetcher = fetchers.find(m => m.id === 'oembed')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'oembed')
+    const env = {
       self: {
         request: got
       },
@@ -224,8 +224,8 @@ describe('fetchers', function () {
   })
 
   it('oembed no links', async function () {
-    let fetcher = fetchers.find(m => m.id === 'oembed')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'oembed')
+    const env = {
       self: {
         request: got
       },
@@ -237,7 +237,7 @@ describe('fetchers', function () {
   })
 
   it('oembed XML', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/test/foo.bar')
       .reply(200, `
         <?xml version="1.0"?>
@@ -246,8 +246,8 @@ describe('fetchers', function () {
         </oembed>
       `, { 'content-type': 'text/xml' })
 
-    let fetcher = fetchers.find(m => m.id === 'oembed')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'oembed')
+    const env = {
       self: {
         request: got
       },
@@ -260,12 +260,12 @@ describe('fetchers', function () {
   })
 
   it('oembed XML empty body', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/test/foo.bar')
       .reply(200, '', { 'content-type': 'text/xml' })
 
-    let fetcher = fetchers.find(m => m.id === 'oembed')
-    let env = {
+    const fetcher = fetchers.find(m => m.id === 'oembed')
+    const env = {
       self: {
         request: got
       },

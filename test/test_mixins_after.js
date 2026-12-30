@@ -16,8 +16,8 @@ function createBuffer (src, opts) {
 
 describe('mixins after', function () {
   it('resolve-href', async function () {
-    let mixin = mixinsAfter.find(m => m.id === 'resolve-href')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'resolve-href')
+    const env = {
       src: 'http://example.com/test/',
       result: {
         snippets: [
@@ -44,8 +44,8 @@ describe('mixins after', function () {
   })
 
   it('ssl-force', async function () {
-    let mixin = mixinsAfter.find(m => m.id === 'ssl-force')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'ssl-force')
+    const env = {
       result: {
         snippets: [
           { href: 'https://example.com', tags: [] },
@@ -60,8 +60,8 @@ describe('mixins after', function () {
   })
 
   it('merge', async function () {
-    let mixin = mixinsAfter.find(m => m.id === 'merge')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'merge')
+    const env = {
       result: {
         snippets: [
           { href: 'http://example.com/1', tags: ['a', 'b'], media: { width: 10 } },
@@ -82,8 +82,8 @@ describe('mixins after', function () {
   })
 
   it('set-autoplay', async function () {
-    let mixin = mixinsAfter.find(m => m.id === 'set-autoplay')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'set-autoplay')
+    const env = {
       config: {},
       result: {
         snippets: [
@@ -99,8 +99,8 @@ describe('mixins after', function () {
   })
 
   it('convert-str-int', async function () {
-    let mixin = mixinsAfter.find(m => m.id === 'convert-str-int')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'convert-str-int')
+    const env = {
       result: {
         snippets: [
           { media: { width: '10', height: '20', duration: '30', foo: '40' } },
@@ -117,8 +117,8 @@ describe('mixins after', function () {
   })
 
   it('image-size connection error', async function () {
-    let mixin = mixinsAfter.find(m => m.id === 'image-size')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'image-size')
+    const env = {
       self: { __options__: { cache: new Cache() } },
       result: {
         snippets: [
@@ -134,8 +134,8 @@ describe('mixins after', function () {
   })
 
   it('image-size cache', async function () {
-    let mixin = mixinsAfter.find(m => m.id === 'image-size')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'image-size')
+    const env = {
       self: {
         __options__: {
           cache: {
@@ -162,8 +162,8 @@ describe('mixins after', function () {
   })
 
   it('image-size cache get error', async function () {
-    let mixin = mixinsAfter.find(m => m.id === 'image-size')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'image-size')
+    const env = {
       self: {
         __options__: {
           cache: {
@@ -186,13 +186,13 @@ describe('mixins after', function () {
 
   it('image-size cache set error', async function () {
     // 1x1 transparent gif
-    let demoImage = createBuffer('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64')
-    let server = nock('http://example.com')
+    const demoImage = createBuffer('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64')
+    const server = nock('http://example.com')
       .get('/1.jpg')
       .reply(200, demoImage)
 
-    let mixin = mixinsAfter.find(m => m.id === 'image-size')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'image-size')
+    const env = {
       self: {
         __options__: {
           cache: {
@@ -217,10 +217,10 @@ describe('mixins after', function () {
 
   it('image-size', async function () {
     // 1x1 transparent gif
-    let demoImage = createBuffer('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64')
-    let badImage = createBuffer('0000', 'base64')
+    const demoImage = createBuffer('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64')
+    const badImage = createBuffer('0000', 'base64')
 
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .get('/1.jpg')
       .reply(200, demoImage)
       .get('/2.png')
@@ -232,8 +232,8 @@ describe('mixins after', function () {
       .get('/5.jpg')
       .reply(200, badImage)
 
-    let mixin = mixinsAfter.find(m => m.id === 'image-size')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'image-size')
+    const env = {
       self: { __options__: { cache: new Cache() } },
       result: {
         snippets: [
@@ -263,7 +263,7 @@ describe('mixins after', function () {
   })
 
   it('mime-detect', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .head('/test/foo.bar')
       .reply(200, '', {
         'content-type': 'text/html'
@@ -273,8 +273,8 @@ describe('mixins after', function () {
         'content-type': ''
       })
 
-    let mixin = mixinsAfter.find(m => m.id === 'mime-detect')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'mime-detect')
+    const env = {
       self: {
         request: got
       },
@@ -299,12 +299,12 @@ describe('mixins after', function () {
   })
 
   it('mime-detect bad response', async function () {
-    let server = nock('http://example.com')
+    const server = nock('http://example.com')
       .head('/test/foo.bar')
       .reply(500, '')
 
-    let mixin = mixinsAfter.find(m => m.id === 'mime-detect')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'mime-detect')
+    const env = {
       self: {
         request: got
       },
@@ -323,8 +323,8 @@ describe('mixins after', function () {
   })
 
   it('mime-detect connection error', async function () {
-    let mixin = mixinsAfter.find(m => m.id === 'mime-detect')
-    let env = {
+    const mixin = mixinsAfter.find(m => m.id === 'mime-detect')
+    const env = {
       self: {
         request: url => got(url, { retry: 0 })
       },

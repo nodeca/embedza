@@ -3,10 +3,10 @@
 const { spawn } = require('child_process')
 
 describe('Embedza demo', function () {
-  var app
+  let app
 
-  var PORT = 5002
-  var request = require('supertest')('http://127.0.0.1:' + PORT)
+  const PORT = 5002
+  const request = require('supertest')('http://127.0.0.1:' + PORT)
 
   before(function (done) {
     app = spawn(

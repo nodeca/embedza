@@ -7,7 +7,7 @@ const express = require('express')
 const path = require('path')
 const Embedza = require('../')
 
-let cache = {
+const cache = {
   data: {},
   get: key => Promise.resolve(cache.data[key]),
   set: (key, value) => {
@@ -16,9 +16,9 @@ let cache = {
   }
 }
 
-let embedza = new Embedza({ cache })
+const embedza = new Embedza({ cache })
 
-let providers = []
+const providers = []
 
 embedza.forEach(rule => {
   if (rule.enabled) providers.push(rule.id)
@@ -34,7 +34,7 @@ express()
     let url = req.query.url
     let info
 
-    let result = {
+    const result = {
       url,
       providers
     }
@@ -79,8 +79,8 @@ express()
   /* eslint-enable no-unused-vars */
 
   .listen(process.env.PORT || 3000, function () {
-    let host = this.address().address
-    let port = this.address().port
+    const host = this.address().address
+    const port = this.address().port
 
     console.log(`Embedza listening at http://${host}:${port}`)
   })

@@ -4,7 +4,7 @@ $(document).on('click', '.ez-player-placeholder', function (event) {
 
   event.preventDefault()
 
-  var $el = $(this)
+  const $el = $(this)
 
   $el.replaceWith($el.closest('.ez-player').data('placeholder'))
 })

@@ -30,7 +30,7 @@ https.get(URL, function (res) {
     process.exit(1)
   }
 
-  let data = []
+  const data = []
 
   res.setEncoding('binary')
 

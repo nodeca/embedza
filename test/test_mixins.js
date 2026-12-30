@@ -5,8 +5,8 @@ const mixins = require('../lib/mixins')
 
 describe('mixins', function () {
   it('meta', async function () {
-    let mixin = mixins.find(m => m.id === 'meta')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'meta')
+    const env = {
       data: {
         meta: [
           { name: 'title', value: 'wordpress.com - foo' },
@@ -26,8 +26,8 @@ describe('mixins', function () {
   })
 
   it('twitter-thumbnail', async function () {
-    let mixin = mixins.find(m => m.id === 'twitter-thumbnail')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'twitter-thumbnail')
+    const env = {
       data: {
         meta: [
           { name: 'twitter:card', value: 'gallery' },
@@ -52,8 +52,8 @@ describe('mixins', function () {
   })
 
   it('twitter-thumbnail skip type photo', async function () {
-    let mixin = mixins.find(m => m.id === 'twitter-thumbnail')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'twitter-thumbnail')
+    const env = {
       data: {
         meta: [
           { name: 'twitter:card', value: 'photo' }
@@ -67,8 +67,8 @@ describe('mixins', function () {
   })
 
   it('twitter-player html5', async function () {
-    let mixin = mixins.find(m => m.id === 'twitter-player')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'twitter-player')
+    const env = {
       wl: { twitter: { player: ['allow', 'html5'] } },
       data: { meta: [{ name: 'twitter:player:src', value: '/foo' }] },
       result: { snippets: [] }
@@ -84,8 +84,8 @@ describe('mixins', function () {
   })
 
   it('twitter-player', async function () {
-    let mixin = mixins.find(m => m.id === 'twitter-player')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'twitter-player')
+    const env = {
       wl: { twitter: { player: 'allow' } },
       data: { meta: [{ name: 'twitter:player:src', value: '/foo' }] },
       result: { snippets: [] }
@@ -101,8 +101,8 @@ describe('mixins', function () {
   })
 
   it('og-player', async function () {
-    let mixin = mixins.find(m => m.id === 'og-player')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'og-player')
+    const env = {
       wl: { og: { video: 'allow' } },
       data: {
         meta: [
@@ -128,8 +128,8 @@ describe('mixins', function () {
   })
 
   it('og-thumbnail', async function () {
-    let mixin = mixins.find(m => m.id === 'og-thumbnail')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'og-thumbnail')
+    const env = {
       data: {
         meta: [
           { name: 'og:image:src', value: '/foo' },
@@ -150,8 +150,8 @@ describe('mixins', function () {
   })
 
   it('oembed-player html5', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-player')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-player')
+    const env = {
       wl: { oembed: { video: 'allow' } },
       data: {
         oembed: {
@@ -172,8 +172,8 @@ describe('mixins', function () {
   })
 
   it('oembed-player html', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-player')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-player')
+    const env = {
       wl: { oembed: { video: 'allow' } },
       data: {
         oembed: {
@@ -194,8 +194,8 @@ describe('mixins', function () {
   })
 
   it('oembed-player no href', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-player')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-player')
+    const env = {
       wl: { oembed: { video: 'allow' } },
       data: {
         oembed: {
@@ -213,8 +213,8 @@ describe('mixins', function () {
   })
 
   it('oembed-photo', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-photo')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-photo')
+    const env = {
       wl: { oembed: { photo: 'allow' } },
       data: {
         oembed: {
@@ -235,8 +235,8 @@ describe('mixins', function () {
   })
 
   it('oembed-icon', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-icon')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-icon')
+    const env = {
       data: {
         oembed: {
           icon_url: '/foo'
@@ -255,8 +255,8 @@ describe('mixins', function () {
   })
 
   it('oembed-thumbnail', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-thumbnail')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-thumbnail')
+    const env = {
       data: {
         oembed: {
           thumbnail_url: '/foo'
@@ -275,8 +275,8 @@ describe('mixins', function () {
   })
 
   it('oembed-rich', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-rich')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-rich')
+    const env = {
       wl: { oembed: { rich: ['allow', 'reader', 'player', 'html5'] } },
       data: {
         oembed: {
@@ -303,8 +303,8 @@ describe('mixins', function () {
   })
 
   it('oembed-rich with size', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-rich')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-rich')
+    const env = {
       wl: { oembed: { rich: 'allow' } },
       data: {
         oembed: {
@@ -333,8 +333,8 @@ describe('mixins', function () {
   })
 
   it('oembed-rich no iframe', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-rich')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-rich')
+    const env = {
       wl: { oembed: { rich: 'allow' } },
       data: {
         oembed: {
@@ -361,8 +361,8 @@ describe('mixins', function () {
   })
 
   it('oembed-rich inline', async function () {
-    let mixin = mixins.find(m => m.id === 'oembed-rich')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'oembed-rich')
+    const env = {
       wl: { oembed: { rich: ['allow', 'reader', 'player', 'html5', 'inline'] } },
       data: {
         oembed: {
@@ -389,8 +389,8 @@ describe('mixins', function () {
   })
 
   it('favicon', async function () {
-    let mixin = mixins.find(m => m.id === 'favicon')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'favicon')
+    const env = {
       data: {
         links: {
           icon: [
@@ -413,8 +413,8 @@ describe('mixins', function () {
   })
 
   it('favicon no links', async function () {
-    let mixin = mixins.find(m => m.id === 'favicon')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'favicon')
+    const env = {
       data: { links: { test: [] } },
       result: { snippets: [] }
     }
@@ -424,8 +424,8 @@ describe('mixins', function () {
   })
 
   it('logo', async function () {
-    let mixin = mixins.find(m => m.id === 'logo')
-    let env = {
+    const mixin = mixins.find(m => m.id === 'logo')
+    const env = {
       data: {
         meta: [
           { name: 'logo', value: '/foo' }

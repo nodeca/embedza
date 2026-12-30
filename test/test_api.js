@@ -6,7 +6,7 @@ const nock = require('nock')
 
 describe('API', function () {
   it('.addFetcher()', async function () {
-    let embedza = new Embedza()
+    const embedza = new Embedza()
 
     embedza.addFetcher({
       id: 'test-fetcher',
@@ -23,7 +23,7 @@ describe('API', function () {
   })
 
   it('.addMixin()', async function () {
-    let embedza = new Embedza()
+    const embedza = new Embedza()
 
     embedza.addMixin({
       id: 'test-mixin',
@@ -43,7 +43,7 @@ describe('API', function () {
   })
 
   it('.addMixinAfter()', async function () {
-    let embedza = new Embedza()
+    const embedza = new Embedza()
 
     embedza.addMixinAfter({
       id: 'test-mixin-after',
@@ -63,18 +63,18 @@ describe('API', function () {
   })
 
   it('.rule()', function () {
-    let embedza = new Embedza()
+    const embedza = new Embedza()
 
     embedza.addDomain('test.com')
 
-    let rule = embedza.rule('test.com')
+    const rule = embedza.rule('test.com')
 
     assert.ok(rule.enabled)
     assert.strictEqual(rule.id, 'test.com')
   })
 
   it('.forEach() - disable domain', async function () {
-    let embedza = new Embedza()
+    const embedza = new Embedza()
 
     embedza.forEach(function (domain) {
       if (domain.id === 'youtube.com') {
@@ -95,8 +95,8 @@ describe('API', function () {
   })
 
   it('Default user agent', async function () {
-    let embedza = new Embedza()
-    let server = nock('https://example.com')
+    const embedza = new Embedza()
+    const server = nock('https://example.com')
       .get('/asd')
       .reply(function () {
         if (/^embedza/.test(this.req.headers['user-agent'])) return [200, '']
@@ -108,14 +108,14 @@ describe('API', function () {
   })
 
   it('Custom user agent', async function () {
-    let embedza = new Embedza({
+    const embedza = new Embedza({
       request: {
         headers: {
           'user-agent': 'foobar'
         }
       }
     })
-    let server = nock('https://example.com')
+    const server = nock('https://example.com')
       .get('/asd')
       .reply(function () {
         if (/^foo/.test(this.req.headers['user-agent'])) return [200, '']
@@ -128,7 +128,7 @@ describe('API', function () {
 
   describe('.addDomain()', function () {
     it('.addDomain() with domain name', async function () {
-      let embedza = new Embedza()
+      const embedza = new Embedza()
 
       // Mock `.request`
       embedza.request = () => Promise.resolve({
@@ -146,7 +146,7 @@ describe('API', function () {
     })
 
     it('.addDomain() disabled', async function () {
-      let embedza = new Embedza({ enabledProviders: ['test.com', 'youtube.com'] })
+      const embedza = new Embedza({ enabledProviders: ['test.com', 'youtube.com'] })
 
       embedza.addDomain('example.com')
 
@@ -155,8 +155,8 @@ describe('API', function () {
     })
 
     it('.addDomain() with options', async function () {
-      let embedza = new Embedza()
-      let server = nock('https://example.com')
+      const embedza = new Embedza()
+      const server = nock('https://example.com')
         .get('/asd')
         .reply(200, `
           <head>
@@ -219,7 +219,7 @@ describe('API', function () {
 
   describe('.info()', function () {
     it('from cache', async function () {
-      let embedza = new Embedza({
+      const embedza = new Embedza({
         cache: {
           get: () => Promise.resolve({ info: { foo: 'bar' } })
         },
@@ -231,7 +231,7 @@ describe('API', function () {
     })
 
     it('from cache with error', async function () {
-      let embedza = new Embedza({
+      const embedza = new Embedza({
         cache: {
           get: () => Promise.reject('err')
         },
@@ -245,7 +245,7 @@ describe('API', function () {
     })
 
     it('bad url', async function () {
-      let embedza = new Embedza()
+      const embedza = new Embedza()
 
       const res = await embedza.info('badurl')
       assert.ok(!res)
@@ -254,8 +254,8 @@ describe('API', function () {
 
   describe('.render()', function () {
     it('inline', async function () {
-      let embedza = new Embedza({ enabledProviders: ['example.com'] })
-      let server = nock('https://example.com')
+      const embedza = new Embedza({ enabledProviders: ['example.com'] })
+      const server = nock('https://example.com')
         .get('/asd')
         .reply(200, '<head><meta name="title" value="test"></head>')
 
@@ -271,8 +271,8 @@ describe('API', function () {
     })
 
     it('not enough data', async function () {
-      let embedza = new Embedza({ enabledProviders: ['example.com'] })
-      let server = nock('https://example.com')
+      const embedza = new Embedza({ enabledProviders: ['example.com'] })
+      const server = nock('https://example.com')
         .get('/asd')
         .reply(200, '')
 
@@ -282,7 +282,7 @@ describe('API', function () {
     })
 
     it('inline with info', async function () {
-      let embedza = new Embedza()
+      const embedza = new Embedza()
 
       const res = await embedza.render({ domain: 'a', src: 'b', meta: { title: 'c' } }, 'inline')
 
@@ -293,7 +293,7 @@ describe('API', function () {
     })
 
     it('bad url', async function () {
-      let embedza = new Embedza({ enabledProviders: ['badurl.badurl'] })
+      const embedza = new Embedza({ enabledProviders: ['badurl.badurl'] })
 
       await assert.rejects(
         embedza.render('http://badurl.badurl/asd', 'inline'),
@@ -302,7 +302,7 @@ describe('API', function () {
     })
 
     it('bad url', async function () {
-      let embedza = new Embedza({ enabledProviders: ['badurl.badurl'] })
+      const embedza = new Embedza({ enabledProviders: ['badurl.badurl'] })
 
       await assert.rejects(
         embedza.render('http://badurl.badurl/asd', 'inline'),
@@ -312,7 +312,7 @@ describe('API', function () {
 
     // coverage
     it('input that prodices no data', async function () {
-      let embedza = new Embedza()
+      const embedza = new Embedza()
 
       const res = await embedza.render(null)
       assert.strictEqual(res, null)

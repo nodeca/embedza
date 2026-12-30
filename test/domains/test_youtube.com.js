@@ -6,15 +6,15 @@ const nock = require('nock')
 
 describe('youtube.com', function () {
   it('real request', async function () {
-    let embedza = new Embedza()
+    const embedza = new Embedza()
 
     const res = await embedza.info('https://www.youtube.com/watch?v=jNQXAC9IVRw')
     assert.deepStrictEqual(res.meta, { title: 'Me at the zoo', site: 'YouTube', description: '' })
   })
 
   it('404', async function () {
-    let embedza = new Embedza()
-    let server = nock('https://www.youtube.com')
+    const embedza = new Embedza()
+    const server = nock('https://www.youtube.com')
       .get('/oembed')
       .query({ format: 'json', url: 'https://www.youtube.com/watch?v=CCCCnrwxzDs' })
       .reply(404, '')
@@ -27,7 +27,7 @@ describe('youtube.com', function () {
   })
 
   it('connection error', async function () {
-    let embedza = new Embedza()
+    const embedza = new Embedza()
 
     embedza.request = () => Promise.reject('err')
 
@@ -38,8 +38,8 @@ describe('youtube.com', function () {
   })
 
   it('bad JSON', async function () {
-    let embedza = new Embedza()
-    let server = nock('https://www.youtube.com')
+    const embedza = new Embedza()
+    const server = nock('https://www.youtube.com')
       .get('/oembed')
       .query({ format: 'json', url: 'https://m.youtube.com/watch?v=CCCCnrwxzDs' })
       .reply(200, 'foo')
@@ -52,8 +52,8 @@ describe('youtube.com', function () {
   })
 
   it('astral characters', async function () {
-    let embedza = new Embedza()
-    let server = nock('https://www.youtube.com')
+    const embedza = new Embedza()
+    const server = nock('https://www.youtube.com')
       .get('/oembed')
       .query({ format: 'json', url: 'https://www.youtube.com/watch?v=CCCCnrwxzDs' })
       .reply(200, '{ "title": "\\U0001f61c EMOJI \\\\U0001f61c \\U00000040" }')

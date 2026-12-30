@@ -43,10 +43,7 @@ module.exports = [
       'n/no-deprecated-api': 'off',
       'no-useless-escape': 'off',
       'no-useless-return': 'off',
-      'no-var': 'off',
       'object-shorthand': 'off',
-      'one-var': 'off',
-      'prefer-const': 'off',
       'prefer-promise-reject-errors': 'off'
     }
   }

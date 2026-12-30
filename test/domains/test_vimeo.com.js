@@ -13,15 +13,15 @@ describe('vimeo.com', function () {
       return
     }
 
-    let embedza = new Embedza()
+    const embedza = new Embedza()
 
     const res = await embedza.info('https://vimeo.com/channels/staffpicks/135373919')
     assert.strictEqual(res.meta.title, '20 Minutes of Kite Flying Time Collapsed: San Diego Study #6')
   })
 
   it('404', async function () {
-    let embedza = new Embedza()
-    let server = nock('https://vimeo.com')
+    const embedza = new Embedza()
+    const server = nock('https://vimeo.com')
       .get('/api/oembed.json')
       .query({ url: 'https://vimeo.com/765972886' })
       .reply(404, '')
@@ -34,7 +34,7 @@ describe('vimeo.com', function () {
   })
 
   it('connection error', async function () {
-    let embedza = new Embedza()
+    const embedza = new Embedza()
 
     embedza.request = () => Promise.reject('err')
 
@@ -45,8 +45,8 @@ describe('vimeo.com', function () {
   })
 
   it('bad JSON', async function () {
-    let embedza = new Embedza()
-    let server = nock('https://vimeo.com')
+    const embedza = new Embedza()
+    const server = nock('https://vimeo.com')
       .get('/api/oembed.json')
       .query({ url: 'https://vimeo.com/765972886' })
       .reply(200, 'foo')
@@ -59,8 +59,8 @@ describe('vimeo.com', function () {
   })
 
   it('thumbnail', async function () {
-    let embedza = new Embedza()
-    let server = nock('https://vimeo.com')
+    const embedza = new Embedza()
+    const server = nock('https://vimeo.com')
       .get('/api/oembed.json')
       .query({ url: 'https://vimeo.com/765972886' })
       .reply(
@@ -75,8 +75,8 @@ describe('vimeo.com', function () {
   })
 
   it('no thumbnail', async function () {
-    let embedza = new Embedza()
-    let server = nock('https://vimeo.com')
+    const embedza = new Embedza()
+    const server = nock('https://vimeo.com')
       .get('/api/oembed.json')
       .query({ url: 'https://vimeo.com/765972886' })
       .reply(200, '{}')
