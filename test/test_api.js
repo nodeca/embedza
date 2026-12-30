@@ -302,13 +302,21 @@ describe('API', function () {
       )
     })
 
-    it('bad url', async function () {
-      const embedza = new Embedza({ enabledProviders: ['badurl.badurl'] })
+    it('retries a failed DNS lookup and preserves the original error', async function () {
+      let attempts = 0
+      const embedza = new Embedza({
+        enabledProviders: ['example.invalid'],
+        request: {
+          lookup (hostname, options, callback) {
+            attempts++
+            const error = Object.assign(new Error('DNS lookup failed'), { code: 'ENOTFOUND' })
+            setImmediate(callback, error)
+          }
+        }
+      })
 
-      await assert.rejects(
-        embedza.render('http://badurl.badurl/asd', 'inline'),
-        /getaddrinfo ENOTFOUND badurl[.]badurl/
-      )
+      await assert.rejects(embedza.render('http://example.invalid/', 'inline'), { code: 'ENOTFOUND' })
+      assert.strictEqual(attempts, 2)
     })
 
     it('bad url', async function () {
