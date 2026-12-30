@@ -29,7 +29,6 @@
     "express": "^4.16.4",
     "neostandard": "^0.14.2",
     "nock": "^13.1.1",
-    "pug": "^3.0.2",
     "supertest": "^6.1.6"
   },
   "scripts": {

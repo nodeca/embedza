@@ -5,6 +5,7 @@
 const express = require('express')
 const path = require('path')
 const Embedza = require('../')
+const renderPage = require('./template')
 
 const cache = {
   data: {},
@@ -24,10 +25,7 @@ embedza.forEach(rule => {
 })
 
 express()
-  .use(express.static(path.join(__dirname, 'assets')))
   .use(express.static(path.join(__dirname, '..', 'assets')))
-  .set('view engine', 'pug')
-  .set('views', path.join(__dirname, 'assets'))
 
   .get('/', function (req, res, next) {
     let url = req.query.url
@@ -40,8 +38,6 @@ express()
 
     if (!url) {
       result.url = url = 'https://www.youtube.com/watch?v=o0u4M6vppCI'
-      // res.render('index', result);
-      // return;
     }
 
     Promise.resolve()
@@ -62,17 +58,17 @@ express()
       .then(inline => {
         result.inline = inline ? inline.html : null
 
-        res.render('index', result)
+        res.send(renderPage(result))
       })
       .catch(next)
   })
 
   .use(function (err, req, res, next) {
-    res.render('index', {
+    res.send(renderPage({
       url: req.query.url,
       providers,
       err: err.toString()
-    })
+    }))
   })
 
   .listen(process.env.PORT || 3000, function () {
