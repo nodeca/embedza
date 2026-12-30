@@ -1,44 +1,48 @@
 'use strict'
 
 const { after, before, describe, it } = require('node:test')
+const assert = require('node:assert/strict')
 const { once } = require('node:events')
-const { spawn } = require('child_process')
+const http = require('node:http')
+const { text } = require('node:stream/consumers')
+const server = require('../support/server')
+
+async function get (path) {
+  const req = http.get({ host: '127.0.0.1', port: server.address().port, path, agent: false })
+  const [res] = await once(req, 'response')
+  return { status: res.statusCode, type: res.headers['content-type'], body: await text(res) }
+}
 
 describe('Embedza demo', function () {
-  let app
-
-  const PORT = 5002
-  const request = require('supertest')('http://127.0.0.1:' + PORT)
-
   before(async function () {
-    app = spawn(
-      process.execPath,
-      ['../support/server.js'],
-      {
-        cwd: __dirname,
-        env: Object.assign({}, process.env, { PORT })
-      }
-    )
-
-    // The server logs its address once it starts listening.
-    await once(app.stdout, 'data')
-  }, { timeout: 60000 })
-
-  it('ping root', { timeout: 60000 }, function () {
-    return request
-      .get('/')
-      .expect(200)
-      .expect(/<!DOCTYPE html>/)
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
   })
 
-  it('resolve url', { timeout: 60000 }, function () {
-    return request
-      .get('/?url=https://www.youtube.com/watch?v=AqHZJe6306k')
-      .expect(200)
-      .expect(/Turn Your Phone 90 Degrees/)
+  after(async function () {
+    server.close()
+    await once(server, 'close')
   })
 
-  after(function () {
-    if (app) app.kill()
+  it('ping root', { timeout: 60000 }, async function () {
+    const res = await get('/')
+    assert.equal(res.status, 200)
+    assert.match(res.body, /<!DOCTYPE html>/)
+  })
+
+  it('resolve url', { timeout: 60000 }, async function () {
+    const res = await get('/?url=https://www.youtube.com/watch?v=AqHZJe6306k')
+    assert.equal(res.status, 200)
+    assert.match(res.body, /Turn Your Phone 90 Degrees/)
+  })
+
+  it('serves only the demo assets', async function () {
+    const css = await get('/index.css')
+    const js = await get('/player.js')
+    assert.equal(css.status, 200)
+    assert.match(css.type, /^text\/css/)
+    assert.equal(js.status, 200)
+    assert.match(js.type, /^application\/javascript/)
+    assert.equal((await get('/README.md')).status, 404)
   })
 })

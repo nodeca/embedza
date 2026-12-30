@@ -2,10 +2,16 @@
 //
 'use strict'
 
-const express = require('express')
-const path = require('path')
+const http = require('node:http')
+const path = require('node:path')
+const { readFile } = require('node:fs/promises')
 const Embedza = require('../')
 const renderPage = require('./template')
+
+const assets = new Map([
+  ['/index.css', 'text/css'],
+  ['/player.js', 'application/javascript']
+])
 
 const cache = {
   data: {},
@@ -24,56 +30,55 @@ embedza.forEach(rule => {
   if (rule.enabled) providers.push(rule.id)
 })
 
-express()
-  .use(express.static(path.join(__dirname, '..', 'assets')))
+async function renderDemo (url) {
+  try {
+    const info = await embedza.info(url)
+    if (!info) throw new Error('Can not recognize url')
 
-  .get('/', function (req, res, next) {
-    let url = req.query.url
-    let info
+    const block = await embedza.render(info, 'block')
+    const inline = await embedza.render(info, 'inline')
 
-    const result = {
+    return renderPage({
       url,
-      providers
-    }
-
-    if (!url) {
-      result.url = url = 'https://www.youtube.com/watch?v=o0u4M6vppCI'
-    }
-
-    Promise.resolve()
-      .then(() => embedza.info(url))
-      .then(data => {
-        if (!data) throw new Error('Can not recognize url')
-        info = data
-
-        result.json = JSON.stringify(data, null, 4)
-
-        return embedza.render(info, 'block')
-      })
-      .then(block => {
-        result.block = block ? block.html : null
-
-        return embedza.render(info, 'inline')
-      })
-      .then(inline => {
-        result.inline = inline ? inline.html : null
-
-        res.send(renderPage(result))
-      })
-      .catch(next)
-  })
-
-  .use(function (err, req, res, next) {
-    res.send(renderPage({
-      url: req.query.url,
       providers,
-      err: err.toString()
-    }))
-  })
+      json: JSON.stringify(info, null, 4),
+      block: block && block.html,
+      inline: inline && inline.html
+    })
+  } catch (err) {
+    return renderPage({ url, providers, err: err.toString() })
+  }
+}
 
-  .listen(process.env.PORT || 3000, function () {
-    const host = this.address().address
-    const port = this.address().port
+const server = http.createServer(async (req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD' }).end()
+    return
+  }
 
-    console.log(`Embedza listening at http://${host}:${port}`)
+  try {
+    const { pathname, searchParams } = new URL(req.url, 'http://localhost')
+
+    if (pathname === '/') {
+      const url = searchParams.get('url') || 'https://www.youtube.com/watch?v=o0u4M6vppCI'
+      const html = await renderDemo(url)
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(html)
+    } else if (assets.has(pathname)) {
+      const data = await readFile(path.join(__dirname, '..', 'assets', pathname))
+      res.writeHead(200, { 'Content-Type': `${assets.get(pathname)}; charset=utf-8` }).end(data)
+    } else {
+      res.writeHead(404).end()
+    }
+  } catch (err) {
+    console.error(err)
+    res.writeHead(500).end()
+  }
+})
+
+if (require.main === module) {
+  server.listen(process.env.PORT || 3000, () => {
+    console.log(`Embedza listening at http://localhost:${server.address().port}`)
   })
+}
+
+module.exports = server
