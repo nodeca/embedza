@@ -219,6 +219,15 @@ describe('API', function () {
   })
 
   describe('.info()', function () {
+    it('uses the default cache getter when only set is provided', async function () {
+      let saved
+      const embedza = new Embedza({ cache: { set (key, data) { saved = data.info } } })
+      embedza.addDomain({ id: 'example.com', fetchers: [], mixins: [], mixinsAfter: [] })
+
+      const result = await embedza.info('https://example.com/')
+      assert.strictEqual(saved, result)
+    })
+
     it('from cache', async function () {
       const embedza = new Embedza({
         cache: {

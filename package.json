@@ -21,7 +21,6 @@
     "debug": "^4.1.1",
     "got": "^11.8.2",
     "htmlparser2": "^10.1.0",
-    "lodash": "^4.0.0",
     "probe-image-size": "^7.2.1"
   },
   "devDependencies": {
