@@ -14,7 +14,7 @@ describe('Embedza demo', function () {
       ['../support/server.js'],
       {
         cwd: __dirname,
-        env: Object.assign({}, process.env, { PORT: PORT })
+        env: Object.assign({}, process.env, { PORT })
       }
     )
 

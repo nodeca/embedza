@@ -42,8 +42,6 @@ module.exports = [
       camelcase: 'off',
       'n/no-deprecated-api': 'off',
       'no-useless-escape': 'off',
-      'no-useless-return': 'off',
-      'object-shorthand': 'off',
       'prefer-promise-reject-errors': 'off'
     }
   }
