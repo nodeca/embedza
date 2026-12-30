@@ -6,8 +6,7 @@ const Embedza = require('../..')
 const nock = require('nock')
 
 describe('vimeo.com', function () {
-  // Vimeo returns 403 on Travis CI.
-  it('real request', { skip: !!process.env.TRAVIS, timeout: 60000 }, async function () {
+  it('real request', { timeout: 60000 }, async function () {
     const embedza = new Embedza()
 
     const res = await embedza.info('https://vimeo.com/channels/staffpicks/135373919')

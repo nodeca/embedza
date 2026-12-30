@@ -25,7 +25,6 @@
   },
   "devDependencies": {
     "c8": "^12.0.0",
-    "coveralls": "^3.0.3",
     "eslint": "^10.17.0",
     "express": "^4.16.4",
     "neostandard": "^0.14.2",
@@ -37,7 +36,6 @@
     "lint": "eslint .",
     "test": "npm run lint && c8 node --test",
     "coverage": "npm run test && c8 report --reporter html",
-    "report-coveralls": "c8 report --reporter=text-lcov | coveralls",
     "install": "node support/install",
     "start": "node support/server"
   }
