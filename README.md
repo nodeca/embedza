@@ -162,16 +162,20 @@ override it. For example to force use cache only.
 
 ### Templates
 
-Manage available templates:
+Each template is a function that receives the result of `.info()` plus
+`self.utils.url` and returns an HTML string. If it throws, `.render()` tries
+the next format.
 
 ```js
-const _       = require('lodash');
 const Embedza = require('embedza');
 const embedza = new Embedza();
 
 // Customize templates
-embedza.templates['default_inline'] = _.template('...template code...', { variable: 'self' });
-embedza.templates['youtube.com_player'] = _.template('...template code...', { variable: 'self' });
+const inline = embedza.templates.default_inline;
+const player = embedza.templates.default_player;
+
+embedza.templates.default_inline = self => `<strong>${inline(self)}</strong>`;
+embedza.templates['youtube.com_player'] = self => `<figure>${player(self)}</figure>`;
 
 // Customize template aliases
 embedza.aliases.block = [ 'player', 'photo' ];
