@@ -11,10 +11,6 @@ function got (url, args) {
   return _got(url, Object.assign({ retry: 0 }, args))
 }
 
-function createBuffer (src, opts) {
-  return Buffer.from ? Buffer.from(src, opts) : new Buffer(src, opts)
-}
-
 describe('mixins after', function () {
   it('resolve-href', async function () {
     const mixin = mixinsAfter.find(m => m.id === 'resolve-href')
@@ -187,7 +183,7 @@ describe('mixins after', function () {
 
   it('image-size cache set error', async function () {
     // 1x1 transparent gif
-    const demoImage = createBuffer('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64')
+    const demoImage = Buffer.from('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64')
     const server = nock('http://example.com')
       .get('/1.jpg')
       .reply(200, demoImage)
@@ -218,8 +214,8 @@ describe('mixins after', function () {
 
   it('image-size', async function () {
     // 1x1 transparent gif
-    const demoImage = createBuffer('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64')
-    const badImage = createBuffer('0000', 'base64')
+    const demoImage = Buffer.from('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64')
+    const badImage = Buffer.from('0000', 'base64')
 
     const server = nock('http://example.com')
       .get('/1.jpg')
