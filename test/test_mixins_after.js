@@ -168,7 +168,7 @@ describe('mixins after', function () {
       self: {
         __options__: {
           cache: {
-            get: () => Promise.reject('err')
+            get: () => Promise.reject(new Error('err'))
           }
         }
       },
@@ -181,7 +181,7 @@ describe('mixins after', function () {
 
     await assert.rejects(
       mixin.fn(env),
-      /^err$/
+      { message: 'err' }
     )
   })
 
@@ -198,7 +198,7 @@ describe('mixins after', function () {
         __options__: {
           cache: {
             get: () => Promise.resolve(),
-            set: () => Promise.reject('err')
+            set: () => Promise.reject(new Error('err'))
           }
         }
       },
@@ -211,7 +211,7 @@ describe('mixins after', function () {
 
     await assert.rejects(
       mixin.fn(env),
-      /^err$/
+      { message: 'err' }
     )
     server.done()
   })

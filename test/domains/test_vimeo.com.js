@@ -30,11 +30,11 @@ describe('vimeo.com', function () {
   it('connection error', async function () {
     const embedza = new Embedza()
 
-    embedza.request = () => Promise.reject('err')
+    embedza.request = () => Promise.reject(new Error('err'))
 
     await assert.rejects(
       embedza.info('https://vimeo.com/765972886'),
-      /^err$/
+      { message: 'err' }
     )
   })
 

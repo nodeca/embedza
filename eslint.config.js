@@ -15,8 +15,7 @@ module.exports = [
   {
     rules: {
       camelcase: 'off',
-      'n/no-deprecated-api': 'off',
-      'prefer-promise-reject-errors': 'off'
+      'n/no-deprecated-api': 'off'
     }
   }
 ]

@@ -12,7 +12,7 @@ describe('API', function () {
     embedza.addFetcher({
       id: 'test-fetcher',
       priority: -999,
-      fn: () => Promise.reject('test fetcher error')
+      fn: () => Promise.reject(new Error('test fetcher error'))
     })
 
     embedza.addDomain('example.org')
@@ -28,7 +28,7 @@ describe('API', function () {
 
     embedza.addMixin({
       id: 'test-mixin',
-      fn: () => Promise.reject('test mixin error')
+      fn: () => Promise.reject(new Error('test mixin error'))
     })
 
     // Mock `.request`
@@ -48,7 +48,7 @@ describe('API', function () {
 
     embedza.addMixinAfter({
       id: 'test-mixin-after',
-      fn: () => Promise.reject('test mixin after error')
+      fn: () => Promise.reject(new Error('test mixin after error'))
     })
 
     // Mock `.request`
@@ -243,14 +243,14 @@ describe('API', function () {
     it('from cache with error', async function () {
       const embedza = new Embedza({
         cache: {
-          get: () => Promise.reject('err')
+          get: () => Promise.reject(new Error('err'))
         },
         enabledProviders: ['test.com']
       })
 
       await assert.rejects(
         embedza.info('http://test.com/bla'),
-        /err/
+        { message: 'err' }
       )
     })
 

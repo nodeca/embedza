@@ -30,11 +30,11 @@ describe('youtube.com', function () {
   it('connection error', async function () {
     const embedza = new Embedza()
 
-    embedza.request = () => Promise.reject('err')
+    embedza.request = () => Promise.reject(new Error('err'))
 
     await assert.rejects(
       embedza.info('https://www.youtube.com/watch?v=CCCCnrwxzDs'),
-      /^err$/
+      { message: 'err' }
     )
   })
 
