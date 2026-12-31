@@ -1,3 +1,17 @@
+4.1.0 / 2026-12-31
+------------------
+
+- Requires Node.js 16 or later.
+- The default `.addDomain()` rule now matches the full hostname.
+- Snippets now allow only HTTP and HTTPS URLs, plus `data:` URLs for images.
+- Fixed a crash when retrying requests after connection errors.
+- The video player no longer requires jQuery.
+- Moved the live demo to GitHub Pages.
+  The npm package no longer includes the local demo.
+- Updated dependencies.
+- Published to npm with provenance.
+
+
 4.0.1 / 2021-02-05
 ------------------
 
