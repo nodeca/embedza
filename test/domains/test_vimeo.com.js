@@ -59,7 +59,7 @@ describe('vimeo.com', function () {
       .query({ url: 'https://vimeo.com/765972886' })
       .reply(
         200,
-        '{"thumbnail_url":"https:\/\/i.vimeocdn.com\/video\/571881602_1280.webp",' +
+        '{"thumbnail_url":"https://i.vimeocdn.com/video/571881602_1280.webp",' +
         '"thumbnail_width":1280,"thumbnail_height":720}'
       )
 
