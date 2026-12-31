@@ -7,8 +7,7 @@ To resolve link, we take initial `env` object and pipe it through multiple proce
 - __src__ - resource url
 - __wl__ - whitelist rules for the matched domain, or `null` if no rules match.
   Embedza downloads the whitelist from Iframely during installation.
-- __config__ - domain settings such as API keys and autoplay options
-  - __autoplay__ - part of url query string to start specific player automatically
+- __config__ - domain settings such as API keys
 - __data__ - fetchers data sandbox
 - __result__ - output data
   - __domain__ - domain (provider) rule id ('youtube.com', 'vimeo.com', ...)
@@ -17,11 +16,10 @@ To resolve link, we take initial `env` object and pipe it through multiple proce
   - __snippets__ - snippets data: type, tags, href, media, html
 - __self__ (Embedza)
 
-## Procesing stages
+## Processing stages
 
-`env` pass throuhg sereval stages, each stage has multiple plugins. This
-division is done do simplify priorities control. May be, this could be done
-better, but current implementation is simple and enougth for our needs.
+`env` passes through several stages. Each stage has multiple plugins.
+Grouping plugins by stage makes it easier to control their execution order.
 
 - __initialize__ - create `env`
   - parse url
@@ -74,7 +72,7 @@ Details about each stage are described below.
 - __ssl-force__ - Add ssl tag for https snippets.
 - __merge__ - Merge snippets data by href.
 - __image-size__ - Load images size.
-- __set-autoplay__ - Set autoplay parameter to `snippet.media`.
+- __set-autoplay__ - Set `snippet.media.autoplay` for HTML players tagged `autoplay`.
 - __convert-str-int__ - Convert 'width', 'height' and 'duration' to float and remove bad values.
 
 ## Example
@@ -93,9 +91,7 @@ Initial:
     "twitter": { "player": [ "allow", "responsive", "html5" ] },
     "html-meta": { "embedURL": [ "allow", "responsive", "html5" ] }
   },
-  "config": {
-    "autoplay": "autoplay=1"
-  },
+  "config": {},
   "data": {},
   "result": {
     "src": "https://www.youtube.com/watch?v=JrZSfMiVC88",
@@ -112,7 +108,7 @@ After `fetchers`:
 {
   // ...
   "data": {
-    // Added by `oembed` fetcher
+    // Added by the YouTube fetcher
     "oembed": {
       "author_url": "https://www.youtube.com/user/LakeParadiseMusic1",
       "author_name": "LakeParadiseMusic1",
@@ -191,12 +187,12 @@ After `mixins_after`:
           "oembed",
           "responsive",
           "html5",
-          "ssl" // added by `ssl-force` in `mixin_after`
+          "ssl" // added by `ssl-force` in `mixins_after`
         ],
         "media": {
           "width": 459,
           "height": 344,
-          "autoplay": "autoplay=1" // added by `set-autoplay` in `mixin_after`
+          "autoplay": "autoplay=1" // added by the YouTube plugin in `mixins_after`
         }
       },
       {
@@ -205,7 +201,7 @@ After `mixins_after`:
         "tags": [
           "thumbnail",
           "oembed",
-          "ssl" // added by `ssl-force` in `mixin_after`
+          "ssl" // added by `ssl-force` in `mixins_after`
         ],
         "media": {
           "width": 480,
@@ -231,7 +227,7 @@ Additional config is taken from `lib/domains/*`.
 {
   "oembed": { // source, could be: `og`, `twitter`, `oembed` and `html-meta`
     "video": [ // source filter, could be: `player`, `video`, `photo`, `rich`
-      "deny", // if source is denided
+      "deny", // if the source is denied
       "ssl", // "http:" -> "https:"
       "html5",
       "rich"
