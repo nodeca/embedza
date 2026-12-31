@@ -1,5 +1,6 @@
 config/domains_conf.json
 coverage
+support/demo/dist/
 node_modules
 *.log
 *.swp

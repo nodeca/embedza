@@ -14,7 +14,7 @@
     "assets/",
     "config/.gitkeep",
     "lib/",
-    "support/",
+    "support/install.js",
     "index.js"
   ],
   "dependencies": {
@@ -27,13 +27,16 @@
     "c8": "^12.0.0",
     "eslint": "^10.17.0",
     "neostandard": "^0.14.2",
-    "nock": "^13.5.6"
+    "nock": "^13.5.6",
+    "path-browserify": "^1.0.1",
+    "vite": "^8.4.6"
   },
   "scripts": {
     "lint": "eslint .",
     "test": "npm run lint && c8 node --test",
     "coverage": "npm run test && c8 report --reporter html",
+    "build:demo": "vite build support/demo",
     "install": "node support/install",
-    "start": "node support/server"
+    "start": "vite support/demo"
   }
 }

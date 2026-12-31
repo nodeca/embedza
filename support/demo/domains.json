@@ -1,0 +1,6 @@
+{
+  "domains": {
+    "youtube.com": { "oembed.video": "allow" },
+    "vimeo.com": { "oembed.video": "allow" }
+  }
+}

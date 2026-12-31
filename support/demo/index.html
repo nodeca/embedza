@@ -1,11 +1,4 @@
-'use strict'
-
-const { escapeHtml } = require('../lib/templates/utils')
-
-module.exports = function renderPage ({ url, providers, block, inline, json, err }) {
-  const alert = err ? `<div class="alert alert-danger" role="alert">${escapeHtml(err)}</div>` : ''
-
-  return `<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <head>
     <title>Embedza demo</title>
@@ -15,8 +8,7 @@ module.exports = function renderPage ({ url, providers, block, inline, json, err
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/bootstrap/3.3.5/css/bootstrap.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontawesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="index.css">
-    <script src="player.js"></script>
+    <script type="module" src="./main.js"></script>
 
     <style>
       @media (min-width: 768px) {
@@ -57,7 +49,7 @@ module.exports = function renderPage ({ url, providers, block, inline, json, err
         <div class="form-group">
           <div class="input-group">
             <input id="url-input" class="form-control" type="text" name="url"
-                   placeholder="https://www.youtube.com/watch?v=o0u4M6vppCI" value="${escapeHtml(url)}">
+                   placeholder="https://www.youtube.com/watch?v=o0u4M6vppCI">
             <span class="input-group-btn">
               <button class="btn btn-primary" type="submit">Submit</button>
             </span>
@@ -71,7 +63,7 @@ module.exports = function renderPage ({ url, providers, block, inline, json, err
         </div>
       </form>
 
-      ${alert}
+      <div class="alert alert-danger" role="alert" hidden></div>
 
       <ul class="nav nav-tabs" role="tablist">
         <li class="active" role="presentation"><a href="#tab-block" role="tab">Block</a></li>
@@ -80,24 +72,12 @@ module.exports = function renderPage ({ url, providers, block, inline, json, err
         <li class="pull-right" role="presentation"><a href="#tab-providers" role="tab">Providers</a></li>
       </ul>
       <div class="tab-content">
-        <div id="tab-block" class="tab-pane active" role="tabpanel">${block || ''}</div>
-        <div id="tab-inline" class="tab-pane" role="tabpanel">${inline || ''}</div>
-        <div id="tab-json" class="tab-pane" role="tabpanel"><pre>${escapeHtml(json)}</pre></div>
-        <div id="tab-providers" class="tab-pane" role="tabpanel">${providers.map(escapeHtml).join('<br>')}</div>
+        <div id="tab-block" class="tab-pane active" role="tabpanel">Loading…</div>
+        <div id="tab-inline" class="tab-pane" role="tabpanel"></div>
+        <div id="tab-json" class="tab-pane" role="tabpanel"><pre></pre></div>
+        <div id="tab-providers" class="tab-pane" role="tabpanel"></div>
       </div>
     </div>
 
-    <script>
-      for (const tab of document.querySelectorAll('.nav-tabs a')) {
-        tab.addEventListener('click', function (event) {
-          event.preventDefault()
-          document.querySelector('.nav-tabs .active').classList.remove('active')
-          document.querySelector('.tab-content > .active').classList.remove('active')
-          tab.parentElement.classList.add('active')
-          document.querySelector(tab.hash).classList.add('active')
-        })
-      }
-    </script>
   </body>
-</html>`
-}
+</html>

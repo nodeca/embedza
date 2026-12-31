@@ -51,3 +51,11 @@ jobs:
       # On npm, allow only staging for publish.yml and require 2FA with tokens
       # disabled. A maintainer approves the staged package on npmjs.com.
       - run: npm stage publish ./*.tgz
+
+  pages:
+    needs: stage
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

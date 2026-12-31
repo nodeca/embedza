@@ -3,7 +3,7 @@
 const neostandard = require('neostandard')
 
 module.exports = [
-  { ignores: ['coverage/**'] },
+  { ignores: ['coverage/**', 'support/demo/dist/**'] },
   ...neostandard({ env: ['node'] }),
   {
     files: ['index.js', 'lib/**/*.js', 'support/install.js'],
