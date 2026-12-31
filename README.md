@@ -13,11 +13,11 @@ Key feature:
   opengraph and meta tags).
 - Light placeholders for video players to load page without delays. Iframes are
   loaded only after user clicks "play" button.
-- Cacheing.
+- Caching.
 - Easy to customize and extend.
 - Dev server to test your changes.
 
-[**Live Demo**](https://embedza.herokuapp.com/)
+[**Live Demo**](https://nodeca.github.io/embedza/)
 
 
 Install
@@ -27,9 +27,15 @@ Install
 npm install embedza --save
 ```
 
-run dev server (with debug messages):
+
+Local demo
+----------
+
+Clone this repository and run the following commands from its root to start
+the demo with debug logging.
 
 ```bash
+npm ci
 DEBUG=embedza:* npm start
 ```
 
@@ -47,7 +53,6 @@ embedza.render('https://www.youtube.com/watch?v=JrZSfMiVC88', 'block')
   .then(result => {
     if (result) console.log(result.html, result.type);
   });
-});
 ```
 
 
@@ -114,7 +119,7 @@ Get domain rule by name.
 
 ### .addDomain(options)
 
-Rerister new service. If `String` passed - enable domain with default rules.
+Register a new service. If `String` passed - enable domain with default rules.
 If `Object` passed - create custom configuration:
 
 - __id__ (String) - provider ID (`youtube.com`)
@@ -127,7 +132,7 @@ If `Object` passed - create custom configuration:
 
 ### .addFetcher(options)
 
-Add add data fetcher. Options:
+Add a data fetcher. Options:
 
 - __id__ (String) - fetcher name.
 - __priority__ (Number) - optional, run priority, default - `0`.
@@ -145,7 +150,7 @@ Add mixin (data handler). Options:
 ### .addMixinAfter(options)
 
 Add post-processor "after" handler. The same as `.addMixin`, but handlers
-are axecuted after all mixins. Options:
+are executed after all mixins. Options:
 
 - __id__ (String) - post-processor name.
 - __fn__ (Function) - post-processor handler, `async function (env)`.
@@ -155,8 +160,8 @@ are axecuted after all mixins. Options:
 
 ### .request()
 
-By default it's a wrapper for [request](npmjs.com/packages/request). You can
-override it. For example to force use cache only.
+By default, `.request()` uses [`got`](https://github.com/sindresorhus/got).
+You can override it to use only cached results.
 
 
 ### Templates

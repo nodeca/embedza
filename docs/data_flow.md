@@ -5,11 +5,9 @@
 To resolve link, we take initial `env` object and pipe it through multiple processing stages. Here is initial `env` structure:
 
 - __src__ - resource url
-- __config__ - config info for API keys, whitelist and other options
-  - __wl__ - Contains info about supported sites and
-    additionsl instructions about available features (if description in page
-    html/omebed has mistakes or not enougth). This info is taken from iframely
-    site on package install, to reduce local config data and simplify maintenance.
+- __wl__ - whitelist rules for the matched domain, or `null` if no rules match.
+  Embedza downloads the whitelist from Iframely during installation.
+- __config__ - domain settings such as API keys and autoplay options
   - __autoplay__ - part of url query string to start specific player automatically
 - __data__ - fetchers data sandbox
 - __result__ - output data
