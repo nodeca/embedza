@@ -227,7 +227,7 @@ Config info for each domain. Used for API keys, whitelist and other options.
 Whitelist info is taken from iframely site on package install to `config/domains_conf.json`.
 Used to skip redundant `mixins`.
 
-Additional config is taken from `config/generic.yml` or from `lib/domains/*`.
+Additional config is taken from `lib/domains/*`.
 
 ```javascript
 {

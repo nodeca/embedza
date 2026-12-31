@@ -1,8 +1,0 @@
-# This list contains domains that use default rules.
-# Custom domains from 'lib/domains' included automatically.
-
-#-
-#  id: example.com
-#  config:
-#    og:
-#      video: [ ssl ]

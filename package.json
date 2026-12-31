@@ -12,7 +12,7 @@
   "license": "MIT",
   "files": [
     "assets/",
-    "config/generic.yml",
+    "config/.gitkeep",
     "lib/",
     "support/",
     "index.js"
