@@ -1,10 +1,10 @@
-$(document).on('click', '.ez-player-placeholder', function (event) {
-  // Click on title => follow link
-  if ($(event.target).hasClass('ez-player-title')) return
+document.addEventListener('click', function (event) {
+  const placeholder = event.target.closest('.ez-player-placeholder')
+  if (!placeholder || event.target.closest('.ez-player-title')) return
+
+  const player = placeholder.closest('.ez-player')
+  if (!player || !player.dataset.placeholder) return
 
   event.preventDefault()
-
-  const $el = $(this)
-
-  $el.replaceWith($el.closest('.ez-player').data('placeholder'))
+  placeholder.outerHTML = player.dataset.placeholder
 })

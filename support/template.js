@@ -13,8 +13,6 @@ module.exports = function renderPage ({ url, providers, block, inline, json, err
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/bootstrap/3.3.5/js/bootstrap.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/bootstrap/3.3.5/css/bootstrap.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontawesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="index.css">
@@ -65,9 +63,9 @@ module.exports = function renderPage ({ url, providers, block, inline, json, err
             </span>
           </div>
           <div class="samples">
-            <a class="quicklink" href="https://vimeo.com/channels/staffpicks/135373919"
+            <a class="quicklink" href="?url=https://vimeo.com/channels/staffpicks/135373919"
                title="Click to see result">https://vimeo.com/channels/staffpicks/135373919</a>
-            <a class="quicklink" href="https://www.youtube.com/watch?v=AqHZJe6306k"
+            <a class="quicklink" href="?url=https://www.youtube.com/watch?v=AqHZJe6306k"
                title="Click to see result">https://www.youtube.com/watch?v=AqHZJe6306k</a>
           </div>
         </div>
@@ -75,11 +73,11 @@ module.exports = function renderPage ({ url, providers, block, inline, json, err
 
       ${alert}
 
-      <ul class="nav nav-tabs">
-        <li class="active" role="presentation"><a href="#tab-block" role="role" data-toggle="tab">Block</a></li>
-        <li role="presentation"><a href="#tab-inline" role="role" data-toggle="tab">Inline</a></li>
-        <li role="presentation"><a href="#tab-json" role="role" data-toggle="tab">JSON</a></li>
-        <li class="pull-right" role="presentation"><a href="#tab-providers" role="role" data-toggle="tab">Providers</a></li>
+      <ul class="nav nav-tabs" role="tablist">
+        <li class="active" role="presentation"><a href="#tab-block" role="tab">Block</a></li>
+        <li role="presentation"><a href="#tab-inline" role="tab">Inline</a></li>
+        <li role="presentation"><a href="#tab-json" role="tab">JSON</a></li>
+        <li class="pull-right" role="presentation"><a href="#tab-providers" role="tab">Providers</a></li>
       </ul>
       <div class="tab-content">
         <div id="tab-block" class="tab-pane active" role="tabpanel">${block || ''}</div>
@@ -90,13 +88,15 @@ module.exports = function renderPage ({ url, providers, block, inline, json, err
     </div>
 
     <script>
-      $(function () {
-        $('.quicklink').on('click', function (event) {
+      for (const tab of document.querySelectorAll('.nav-tabs a')) {
+        tab.addEventListener('click', function (event) {
           event.preventDefault()
-          $('#url-input').val($(this).attr('href'))
-          $('form').submit()
+          document.querySelector('.nav-tabs .active').classList.remove('active')
+          document.querySelector('.tab-content > .active').classList.remove('active')
+          tab.parentElement.classList.add('active')
+          document.querySelector(tab.hash).classList.add('active')
         })
-      })
+      }
     </script>
   </body>
 </html>`

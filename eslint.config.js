@@ -3,23 +3,13 @@
 const neostandard = require('neostandard')
 
 module.exports = [
-  { ignores: ['coverage/**', 'demo/embedza.js', 'demo/player.js'] },
+  { ignores: ['coverage/**'] },
   ...neostandard({ env: ['node'] }),
   {
     files: ['index.js', 'lib/**/*.js', 'support/install.js'],
     languageOptions: {
       sourceType: 'commonjs',
       ecmaVersion: 2019
-    }
-  },
-  {
-    files: ['assets/**/*.js'],
-    languageOptions: {
-      sourceType: 'script',
-      globals: {
-        document: 'readonly',
-        $: 'readonly'
-      }
     }
   },
   {
