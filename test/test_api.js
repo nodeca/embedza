@@ -146,6 +146,32 @@ describe('API', function () {
       assert.strictEqual(res.src, 'https://example.com/')
     })
 
+    it('.addDomain() should not match other domains with the same prefix', async function () {
+      const embedza = new Embedza()
+
+      embedza.request = () => Promise.resolve({ statusCode: 200, body: '' })
+      embedza.addDomain('example.com')
+
+      for (const url of [
+        'https://example.com',
+        'https://www.example.com/foo',
+        'https://example.com:8080/foo',
+        'https://example.com?foo',
+        'https://example.com#foo'
+      ]) {
+        assert.ok(await embedza.info(url), url)
+      }
+
+      for (const url of [
+        'https://example.com.evil.test/foo',
+        'https://example.community/foo',
+        'https://example.com-evil.test/foo',
+        'https://example.com@evil.test/foo'
+      ]) {
+        assert.strictEqual(await embedza.info(url), null, url)
+      }
+    })
+
     it('.addDomain() disabled', async function () {
       const embedza = new Embedza({ enabledProviders: ['test.com', 'youtube.com'] })
 

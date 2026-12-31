@@ -40,6 +40,34 @@ describe('mixins after', function () {
     )
   })
 
+  it('resolve-href should drop unsafe protocols', async function () {
+    const mixin = mixinsAfter.find(m => m.id === 'resolve-href')
+    const safe = [
+      { href: 'https://example.com/player', type: 'text/html' },
+      { href: 'data:image/png;base64,AAAA', type: 'image' },
+      { href: 'data:image/png;base64,AAAA', type: 'image/png' },
+      { href: null, type: 'text/html', html: '<b>rich</b>' }
+    ]
+    const env = {
+      src: 'http://example.com/test/',
+      result: {
+        snippets: [
+          ...safe,
+          { href: 'javascript:alert(1)', type: 'text/html' },
+          { href: ' JavaScript:alert(1)', type: 'text/html' },
+          { href: 'java\nscript:alert(1)', type: 'text/html' },
+          { href: 'javascript:alert(1)', type: 'image' },
+          { href: 'data:text/html,foo', type: 'text/html' },
+          { href: 'data:text/html,foo' },
+          { href: 'file:///etc/passwd', type: 'image' }
+        ]
+      }
+    }
+
+    await mixin.fn(env)
+    assert.deepStrictEqual(env.result.snippets, safe)
+  })
+
   it('ssl-force', async function () {
     const mixin = mixinsAfter.find(m => m.id === 'ssl-force')
     const env = {

@@ -129,6 +129,11 @@ If `Object` passed - create custom configuration:
 - __mixinsAfter__ ([String|Function]) - optional, array of mixins after dependency
 - __config__ (Object) - additional config: autoplay parameter name, API key
 
+Add only domains you trust. Embedza follows redirects and requests URLs found on
+their pages (oembed, images). To block access to internal addresses, restrict
+outgoing requests at the network level. Overriding `.request()` is not enough,
+because image sizes are loaded without it.
+
 
 ### .addFetcher(options)
 
