@@ -1,6 +1,7 @@
 embedza
 =======
 
+[![CI](https://github.com/nodeca/embedza/actions/workflows/ci.yml/badge.svg)](https://github.com/nodeca/embedza/actions/workflows/ci.yml)
 [![NPM version](https://img.shields.io/npm/v/embedza.svg?style=flat)](https://www.npmjs.org/package/embedza)
 
 > Create HTML snippets/embeds from URLs using info from oEmbed,
