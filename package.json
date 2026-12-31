@@ -20,7 +20,7 @@
   "dependencies": {
     "debug": "^4.4.3",
     "got": "^11.8.6",
-    "htmlparser2": "^10.1.0",
+    "htmlparser2": "^12.0.0",
     "probe-image-size": "^7.6.0"
   },
   "devDependencies": {
