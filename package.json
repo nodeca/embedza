@@ -10,6 +10,16 @@
   ],
   "repository": "nodeca/embedza",
   "license": "MIT",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/puzrin"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/nodeca"
+    }
+  ],
   "files": [
     "assets/",
     "config/.gitkeep",
